@@ -7,6 +7,7 @@ import {
   useColorScheme,
   Platform,
   RefreshControl,
+  ScrollView,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router } from "expo-router";
@@ -40,51 +41,53 @@ export default function HomeScreen() {
 
   const webTopInset = Platform.OS === "web" ? 67 : 0;
 
-  return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <View
-        style={[
-          styles.headerArea,
-          {
-            paddingTop: (Platform.OS === "web" ? webTopInset : insets.top) + 12,
-            backgroundColor: colors.surface,
-            borderBottomColor: colors.border,
-          },
-        ]}
-      >
-        <View style={styles.headerRow}>
-          <View>
-            <Text style={[styles.greeting, { color: colors.textSecondary }]}>
-              Discover
-            </Text>
-            <Text style={[styles.headerTitle, { color: colors.text }]}>
-              Opportunities
-            </Text>
-          </View>
-          <View style={[styles.headerIcon, { backgroundColor: colors.tintLight }]}>
-            <Ionicons name="rocket-outline" size={22} color={colors.tint} />
-          </View>
+  const renderHeader = () => (
+    <View>
+      <View style={styles.headerRow}>
+        <View>
+          <Text style={[styles.greeting, { color: colors.textSecondary }]}>
+            Discover
+          </Text>
+          <Text style={[styles.headerTitle, { color: colors.text }]}>
+            Opportunities
+          </Text>
         </View>
-
-        <FlatList
-          horizontal
-          data={CATEGORIES}
-          keyExtractor={(item) => item}
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.chipContainer}
-          renderItem={({ item }) => (
-            <CategoryChip
-              category={item}
-              isActive={selectedCategory === item}
-              onPress={() => setSelectedCategory(item)}
-            />
-          )}
-        />
+        <View style={[styles.headerIcon, { backgroundColor: colors.tintLight }]}>
+          <Ionicons name="rocket-outline" size={22} color={colors.tint} />
+        </View>
       </View>
 
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.chipContainer}
+      >
+        {CATEGORIES.map((cat) => (
+          <CategoryChip
+            key={cat}
+            category={cat}
+            isActive={selectedCategory === cat}
+            onPress={() => setSelectedCategory(cat)}
+          />
+        ))}
+      </ScrollView>
+    </View>
+  );
+
+  return (
+    <View
+      style={[
+        styles.container,
+        {
+          backgroundColor: colors.background,
+          paddingTop: (Platform.OS === "web" ? webTopInset : insets.top) + 8,
+        },
+      ]}
+    >
       <FlatList
         data={filtered}
         keyExtractor={(item) => item.id}
+        ListHeaderComponent={renderHeader}
         contentContainerStyle={styles.listContent}
         contentInsetAdjustmentBehavior="automatic"
         showsVerticalScrollIndicator={false}
@@ -118,16 +121,13 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  headerArea: {
-    borderBottomWidth: 1,
-    paddingBottom: 12,
-  },
   headerRow: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     paddingHorizontal: 20,
-    marginBottom: 14,
+    marginBottom: 16,
+    marginTop: 4,
   },
   greeting: {
     fontSize: 14,
@@ -148,9 +148,9 @@ const styles = StyleSheet.create({
   chipContainer: {
     paddingHorizontal: 16,
     gap: 8,
+    marginBottom: 14,
   },
   listContent: {
-    paddingTop: 14,
     paddingBottom: 100,
   },
   emptyState: {
