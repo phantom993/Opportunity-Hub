@@ -4,11 +4,11 @@ import {
   Text,
   View,
   Pressable,
-  useColorScheme,
   Platform,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { getColors } from "@/constants/colors";
+import { useTheme } from "@/lib/theme-context";
+import { ThemeColors } from "@/constants/colors";
 import { Opportunity, CATEGORY_LABELS, Category } from "@/lib/types";
 import * as Haptics from "expo-haptics";
 
@@ -19,7 +19,7 @@ interface Props {
   onBookmark: () => void;
 }
 
-function getCategoryColor(category: Category, colors: ReturnType<typeof getColors>) {
+function getCategoryColor(category: Category, colors: ThemeColors) {
   const map: Record<Category, string> = {
     internship: colors.internship,
     fulltime: colors.fulltime,
@@ -30,16 +30,13 @@ function getCategoryColor(category: Category, colors: ReturnType<typeof getColor
   return map[category];
 }
 
-function getCategoryIcon(category: Category): string {
-  const map: Record<Category, string> = {
-    internship: "school-outline",
-    fulltime: "briefcase-outline",
-    parttime: "time-outline",
-    hackathon: "code-slash-outline",
-    event: "calendar-outline",
-  };
-  return map[category] as string;
-}
+const CATEGORY_ICON_MAP: Record<Category, string> = {
+  internship: "school-outline",
+  fulltime: "briefcase-outline",
+  parttime: "time-outline",
+  hackathon: "code-slash-outline",
+  event: "calendar-outline",
+};
 
 function formatDeadline(dateStr: string): string {
   const date = new Date(dateStr);
@@ -54,16 +51,13 @@ function formatDeadline(dateStr: string): string {
 }
 
 export default function OpportunityCard({ opportunity, isSaved, onPress, onBookmark }: Props) {
-  const scheme = useColorScheme();
-  const colors = getColors(scheme);
+  const { colors } = useTheme();
   const catColor = getCategoryColor(opportunity.category, colors);
   const deadlineText = formatDeadline(opportunity.deadline);
   const isUrgent = deadlineText.includes("day") || deadlineText === "Today" || deadlineText === "Tomorrow";
 
   const handleBookmark = () => {
-    if (Platform.OS !== "web") {
-      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    }
+    if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     onBookmark();
   };
 
@@ -81,7 +75,7 @@ export default function OpportunityCard({ opportunity, isSaved, onPress, onBookm
     >
       <View style={styles.header}>
         <View style={[styles.categoryBadge, { backgroundColor: catColor + "18" }]}>
-          <Ionicons name={getCategoryIcon(opportunity.category) as any} size={12} color={catColor} />
+          <Ionicons name={CATEGORY_ICON_MAP[opportunity.category] as any} size={12} color={catColor} />
           <Text style={[styles.categoryText, { color: catColor }]}>
             {CATEGORY_LABELS[opportunity.category]}
           </Text>

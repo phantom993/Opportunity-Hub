@@ -5,22 +5,19 @@ import {
   View,
   TextInput,
   Pressable,
-  useColorScheme,
   Platform,
   KeyboardAvoidingView,
   ScrollView,
-  Alert,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { getColors } from "@/constants/colors";
+import { useTheme } from "@/lib/theme-context";
 import { useAuth } from "@/lib/auth-context";
 import * as Haptics from "expo-haptics";
 
 export default function AuthScreen() {
-  const scheme = useColorScheme();
-  const colors = getColors(scheme);
+  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { login, signup } = useAuth();
   const [isSignUp, setIsSignUp] = useState(false);

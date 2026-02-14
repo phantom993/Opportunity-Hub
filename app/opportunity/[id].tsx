@@ -5,20 +5,20 @@ import {
   View,
   ScrollView,
   Pressable,
-  useColorScheme,
   Platform,
   Linking,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { getColors } from "@/constants/colors";
+import { useTheme } from "@/lib/theme-context";
 import { SEED_OPPORTUNITIES } from "@/lib/seed-data";
 import { CATEGORY_LABELS, Category } from "@/lib/types";
 import { useAuth } from "@/lib/auth-context";
+import { ThemeColors } from "@/constants/colors";
 import * as Haptics from "expo-haptics";
 
-function getCategoryColor(category: Category, colors: ReturnType<typeof getColors>) {
+function getCategoryColor(category: Category, colors: ThemeColors) {
   const map: Record<Category, string> = {
     internship: colors.internship,
     fulltime: colors.fulltime,
@@ -30,8 +30,7 @@ function getCategoryColor(category: Category, colors: ReturnType<typeof getColor
 }
 
 export default function OpportunityDetailScreen() {
-  const scheme = useColorScheme();
-  const colors = getColors(scheme);
+  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { savedIds, toggleBookmark } = useAuth();
@@ -47,10 +46,10 @@ export default function OpportunityDetailScreen() {
   if (!opportunity) {
     return (
       <View style={[styles.container, { backgroundColor: colors.background }]}>
-        <View style={[styles.errorCenter]}>
+        <View style={styles.errorCenter}>
           <Ionicons name="alert-circle-outline" size={48} color={colors.textSecondary} />
           <Text style={[styles.errorText, { color: colors.text }]}>Opportunity not found</Text>
-          <Pressable onPress={() => router.back()} style={[styles.backLink]}>
+          <Pressable onPress={() => router.back()}>
             <Text style={{ color: colors.tint, fontFamily: "Inter_600SemiBold" }}>Go Back</Text>
           </Pressable>
         </View>
@@ -233,9 +232,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  scrollContent: {
-    paddingTop: 0,
-  },
+  scrollContent: { paddingTop: 0 },
   heroSection: {
     padding: 20,
     gap: 8,
@@ -344,8 +341,5 @@ const styles = StyleSheet.create({
   errorText: {
     fontSize: 17,
     fontFamily: "Inter_600SemiBold",
-  },
-  backLink: {
-    paddingVertical: 8,
   },
 });

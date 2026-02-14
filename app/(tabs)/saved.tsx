@@ -4,22 +4,20 @@ import {
   Text,
   View,
   FlatList,
-  useColorScheme,
   Platform,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { getColors } from "@/constants/colors";
+import { useTheme } from "@/lib/theme-context";
 import { SEED_OPPORTUNITIES } from "@/lib/seed-data";
 import { useAuth } from "@/lib/auth-context";
 import OpportunityCard from "@/components/OpportunityCard";
 
 export default function SavedScreen() {
-  const scheme = useColorScheme();
-  const colors = getColors(scheme);
+  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
-  const { savedIds, toggleBookmark, isLoggedIn } = useAuth();
+  const { savedIds, toggleBookmark } = useAuth();
 
   const webTopInset = Platform.OS === "web" ? 67 : 0;
 

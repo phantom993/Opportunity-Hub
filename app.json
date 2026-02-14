@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "OpportunityHub",
-    "slug": "opportunity-hub",
+    "name": "project o",
+    "slug": "projecto",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "myapp",
+    "scheme": "projecto",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "splash": {
@@ -15,10 +15,10 @@
     },
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.myapp"
+      "bundleIdentifier": "com.projecto.app"
     },
     "android": {
-      "package": "com.myapp",
+      "package": "com.projecto.app",
       "adaptiveIcon": {
         "backgroundColor": "#000000",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

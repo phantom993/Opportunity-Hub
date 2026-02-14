@@ -4,15 +4,15 @@ import {
   Text,
   View,
   FlatList,
-  useColorScheme,
   Platform,
   RefreshControl,
   ScrollView,
+  Pressable,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { getColors } from "@/constants/colors";
+import { useTheme } from "@/lib/theme-context";
 import { SEED_OPPORTUNITIES } from "@/lib/seed-data";
 import { Category } from "@/lib/types";
 import { useAuth } from "@/lib/auth-context";
@@ -22,8 +22,7 @@ import CategoryChip from "@/components/CategoryChip";
 const CATEGORIES: (Category | "all")[] = ["all", "internship", "fulltime", "parttime", "hackathon", "event"];
 
 export default function HomeScreen() {
-  const scheme = useColorScheme();
-  const colors = getColors(scheme);
+  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { savedIds, toggleBookmark } = useAuth();
   const [selectedCategory, setSelectedCategory] = useState<Category | "all">("all");
@@ -52,9 +51,13 @@ export default function HomeScreen() {
             Opportunities
           </Text>
         </View>
-        <View style={[styles.headerIcon, { backgroundColor: colors.tintLight }]}>
-          <Ionicons name="rocket-outline" size={22} color={colors.tint} />
-        </View>
+        <Pressable
+          onPress={() => router.push("/settings")}
+          style={[styles.settingsBtn, { backgroundColor: colors.surfaceSecondary }]}
+          hitSlop={8}
+        >
+          <Ionicons name="settings-outline" size={22} color={colors.textSecondary} />
+        </Pressable>
       </View>
 
       <ScrollView
@@ -138,7 +141,7 @@ const styles = StyleSheet.create({
     fontSize: 26,
     fontFamily: "Inter_700Bold",
   },
-  headerIcon: {
+  settingsBtn: {
     width: 44,
     height: 44,
     borderRadius: 14,

@@ -1,7 +1,7 @@
 import React from "react";
-import { StyleSheet, Text, Pressable, useColorScheme, Platform } from "react-native";
+import { StyleSheet, Text, Pressable, Platform } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { getColors } from "@/constants/colors";
+import { useTheme } from "@/lib/theme-context";
 import { Category, CATEGORY_LABELS } from "@/lib/types";
 import * as Haptics from "expo-haptics";
 
@@ -21,13 +21,10 @@ const ICON_MAP: Record<string, string> = {
 };
 
 export default function CategoryChip({ category, isActive, onPress }: Props) {
-  const scheme = useColorScheme();
-  const colors = getColors(scheme);
+  const { colors } = useTheme();
 
   const handlePress = () => {
-    if (Platform.OS !== "web") {
-      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    }
+    if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     onPress();
   };
 

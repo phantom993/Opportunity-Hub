@@ -6,14 +6,13 @@ import {
   ScrollView,
   Pressable,
   TextInput,
-  useColorScheme,
   Platform,
   Alert,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { getColors } from "@/constants/colors";
+import { useTheme } from "@/lib/theme-context";
 import { useAuth } from "@/lib/auth-context";
 import * as Haptics from "expo-haptics";
 
@@ -33,8 +32,7 @@ const INTEREST_OPTIONS = [
 ];
 
 export default function ProfileScreen() {
-  const scheme = useColorScheme();
-  const colors = getColors(scheme);
+  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { user, isLoggedIn, logout, updateProfile } = useAuth();
   const [editingName, setEditingName] = useState(false);
@@ -101,11 +99,7 @@ export default function ProfileScreen() {
     }
     Alert.alert("Sign Out", "Are you sure you want to sign out?", [
       { text: "Cancel", style: "cancel" },
-      {
-        text: "Sign Out",
-        style: "destructive",
-        onPress: logout,
-      },
+      { text: "Sign Out", style: "destructive", onPress: logout },
     ]);
   };
 
@@ -290,9 +284,7 @@ const styles = StyleSheet.create({
     fontSize: 22,
     fontFamily: "Inter_700Bold",
   },
-  profileInfo: {
-    flex: 1,
-  },
+  profileInfo: { flex: 1 },
   nameRow: {
     flexDirection: "row",
     alignItems: "center",

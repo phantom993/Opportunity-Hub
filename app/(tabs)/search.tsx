@@ -6,18 +6,18 @@ import {
   TextInput,
   FlatList,
   Pressable,
-  useColorScheme,
   Platform,
   ScrollView,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { getColors } from "@/constants/colors";
+import { useTheme } from "@/lib/theme-context";
 import { SEED_OPPORTUNITIES } from "@/lib/seed-data";
 import { useAuth } from "@/lib/auth-context";
 import OpportunityCard from "@/components/OpportunityCard";
 import * as Haptics from "expo-haptics";
+import { ThemeColors } from "@/constants/colors";
 
 type FilterOption = {
   key: string;
@@ -52,7 +52,7 @@ function FilterChip({
   option: FilterOption;
   isActive: boolean;
   onPress: () => void;
-  colors: ReturnType<typeof getColors>;
+  colors: ThemeColors;
 }) {
   return (
     <Pressable
@@ -86,8 +86,7 @@ function FilterChip({
 }
 
 export default function SearchScreen() {
-  const scheme = useColorScheme();
-  const colors = getColors(scheme);
+  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { savedIds, toggleBookmark } = useAuth();
   const [query, setQuery] = useState("");
